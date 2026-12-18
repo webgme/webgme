@@ -1,6 +1,6 @@
 {
   "name": "webgme",
-  "version": "2.51.0",
+  "version": "2.52.0",
   "description": "Web-based Generic Modeling Environment",
   "engines": {
     "node": ">=20.19.0"
