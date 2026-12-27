@@ -96,7 +96,7 @@ define([
                     eventData.severity.toLowerCase()
                 })
             ).append(
-                $('<a/>', {class: 'notification-drop-down-menu-item notification-drop-down-menu-item-' + eventData.severity.toLowerCase()}).text(eventData.message)
+                self._messageElement(eventData)
             )
         });
 
@@ -112,6 +112,24 @@ define([
         //    text: 'Text',
         //    value: 123
         //});
+    };
+
+    // A notification with a url (http(s) or a path on this server) opens it in a new tab when clicked.
+    NotificationWidget.prototype._messageElement = function (eventData) {
+        var link = $('<a/>', {
+            class: 'notification-drop-down-menu-item notification-drop-down-menu-item-' +
+                eventData.severity.toLowerCase()
+        }).text(eventData.message);
+
+        if (typeof eventData.url === 'string' && /^(https?:\/\/|\/(?!\/))/i.test(eventData.url)) {
+            link.attr({href: eventData.url, target: '_blank', rel: 'noopener noreferrer'});
+            link.on('click', function (event) {
+                // The drop-down would otherwise take the click for itself.
+                event.stopPropagation();
+            });
+        }
+
+        return link;
     };
 
     return NotificationWidget;
